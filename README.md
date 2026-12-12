@@ -1,27 +1,66 @@
-# Minimal Mistakes remote theme starter
+# 여백 1.0
 
-Click [**Use this template**](https://github.com/mmistakes/mm-github-pages-starter/generate) button above for the quickest method of getting started with the [Minimal Mistakes Jekyll theme](https://github.com/mmistakes/minimal-mistakes).
+**블로그를 쓰고, 공개할 글을 고르고, 통째로 파일로 받습니다.** [index.html](index.html) 하나로 동작합니다. 로그인, 호스팅 계정, 외부 폰트나 API 키가 필요 없습니다.
 
-Contains basic configuration to get you a site with:
+## 3분 안에 첫 글 만들기
 
-- Sample posts.
-- Sample top navigation.
-- Sample author sidebar with social links.
-- Sample footer links.
-- Paginated home page.
-- Archive pages for posts grouped by year, category, and tag.
-- Sample about page.
-- Sample 404 page.
-- Site wide search.
+1. 저장소를 내려받아 `index.html`을 최신 Chrome, Firefox 또는 Safari 계열 브라우저에서 엽니다. 처음 보이는 *창가의 기록*은 가상의 글 세 편과 초안 한 편이 든 예제입니다.
+2. **보관함 → 새 블로그**로 빈 공간을 만듭니다. **사이트와 디자인**에서 이름, 필명, 소개, 제목 글꼴과 색을 고릅니다. 예제는 보관함에 남습니다.
+3. **새 글 쓰기**에서 제목과 본문을 적습니다. 날짜, 분류, 표지, 쉼표로 나눈 태그와 영문 주소를 지정합니다. 선택한 본문은 도구 모음으로 마크다운 서식을 넣을 수 있습니다.
+4. **공개본 포함**을 켭니다. 날짜는 표시와 정렬에만 쓰입니다. 미래 날짜여도 선택된 글은 다음 공개 파일에 들어갑니다. 복제하거나 휴지통에서 복구하면 초안이 됩니다.
+5. **미리보기**에서 현재 글, 홈, 모든 글, 소개를 확인합니다. 목록에서 글을 누르면 편집기도 이동합니다. 편집 중에는 외부 링크가 열리지 않습니다.
+6. **내보내기**에서 공개 목록을 확인하고 아래 파일을 받습니다. 기기 밖으로 자동 업로드하지 않습니다.
 
-Replace sample content with your own and [configure as necessary](https://mmistakes.github.io/minimal-mistakes/docs/configuration/).
+| 파일 | 용도 | 들어가는 정보 |
+| --- | --- | --- |
+| `blog.html` | 여러 글을 한 파일로 보관·공유 | 공개 글, 표지, 사이트 소개, 필명, 본문 검색, 글별 해시 주소 |
+| `blog-site.zip` | 압축을 풀어 정적 웹 호스팅에 배치 | 홈, `post/글주소/`, `archive/`, `about/`, 404, 사진. 배포 주소를 기입하면 RSS와 사이트맵도 생성 |
+| `yeobaek-private-날짜.json` | **편집용 개인 백업** | 초안, 휴지통, 사진과 설정까지 담은 평문. 보관함에서 새 블로그로 열림 |
 
----
+HTML과 ZIP에는 선택하지 않은 글을 넣지 않습니다. 한 번 배포한 파일은 편집기에서 글을 내리더라도 바뀌지 않습니다. 새 공개본으로 교체하고 호스팅에 남은 이전 글과 사진 경로도 확인해 주세요. 표지 사진과 글에서 민감한 내용과 사용 권한을 확인하세요.
 
-## Troubleshooting
+## 보관과 복구
 
-If you have a question about using Jekyll, start a discussion on the [Jekyll Forum](https://talk.jekyllrb.com/) or [StackOverflow](https://stackoverflow.com/questions/tagged/jekyll). Other resources:
+- 브라우저의 현재 사이트와 편집기 경로별 IndexedDB에 자동 저장합니다. 저장이 끝나면 상단에 **저장됨**이 보입니다. `Ctrl/⌘ + S`로 즉시 저장할 수 있습니다.
+- 보관함에서 복원 지점을 한 개 기록할 수 있습니다. 다시 기록하면 이전 지점을 교체합니다. 이전 버전은 사본으로 엽니다. 현재 블로그 외의 보관본은 확인 후 영구 삭제할 수 있습니다.
+- 두 창에서 같은 블로그를 편집하면 저장 시점의 버전을 확인합니다. **충돌 해결 → 사본 저장** 또는 **JSON 백업**으로 작성한 글을 분리할 수 있습니다.
+- 로컬 파일 저장소 정책은 브라우저마다 다릅니다. 시크릿 창, 브라우저 정리, 파일 이동 및 저장 공간 부족으로 기록을 잃을 수 있습니다. **저장 확인**이 보이면 닫기 전 JSON 백업을 받으세요. 파일을 다른 사용자가 함께 쓰는 브라우저에 평문으로 두지 마세요.
+- `file://` 저장이 불안정하면 편집기 파일만 별도 디렉터리에 두고 그 안에서 `python3 -m http.server 8000 --bind 127.0.0.1`을 실행하세요. `http://127.0.0.1:8000/index.html`에서 기존 백업을 불러옵니다. 다른 사람의 스크립트와 동일한 출처에 두지 마세요.
 
-- [Ruby 101](https://jekyllrb.com/docs/ruby-101/)
-- [Setting up a Jekyll site with GitHub Pages](https://jekyllrb.com/docs/github-pages/)
-- [Configuring GitHub Metadata](https://github.com/jekyll/github-metadata/blob/master/docs/configuration.md#configuration) to work properly when developing locally and avoid `No GitHub API authentication could be found. Some fields may be missing or have incorrect data.` warnings.
+## 발행 범위와 한도
+
+- 블로그 하나에 휴지통 포함 80편, 한 글 본문 50,000자, 태그 12개, JSON 백업 12 MiB까지 지원합니다. 이번 버전의 사진은 글별 표지 한 장입니다.
+- JPEG, PNG, 정지 WebP(최대 10 MiB·2,500만 화소, 각 변 18,000px 이내)를 읽어 긴 변 1,600px 이하의 JPEG로 다시 만듭니다. 원본을 따로 보관하세요.
+- HTML 입력은 문자로 보여 줍니다. 별도 스크립트, 원격 이미지나 본문에 첨부한 사진은 불러오지 않습니다. 외부 링크는 HTTP와 HTTPS만 받습니다. 독자는 스크립트를 꺼도 글을 읽을 수 있으며 검색과 한 파일 안의 화면 전환에는 스크립트가 필요합니다.
+- 정적 사이트는 ZIP 안의 `index.html`과 폴더를 함께 옮깁니다. 하위 경로에서도 상대 링크를 사용합니다. 배포 주소는 `https://example.org/blog`처럼 경로까지 입력하고 쿼리·해시·인증 정보는 빼세요.
+- 기존 [Minimal Mistakes 스타터](https://github.com/mmistakes/mm-github-pages-starter)는 [_starter](_starter/)에 보존했습니다. 이 디렉터리는 공개 빌드와 내보내기에 들어가지 않습니다. 예전 Jekyll 글을 자동으로 가져오지 않습니다.
+- 이 저장소의 기존 Pages 워크플로는 `master`에 푸시하거나 수동으로 시작하면 **편집기**를 배포하는 설정입니다. 내보낸 블로그는 별도 정적 파일입니다. 이 브랜치를 만드는 과정에서 Pages 배포를 실행하지 않았습니다.
+
+## 개발과 테스트
+
+Node 22.22 이상에서 실행합니다. 변경할 파일은 [_studio](_studio/)에 있습니다. 생성된 `index.html`은 직접 수정하지 않습니다.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm test
+npx playwright install chromium firefox webkit
+AXE=yes npm run browser
+ENGINE=firefox npm run browser
+ENGINE=webkit npm run browser
+```
+
+설치된 Chrome을 쓰려면 `PLAYWRIGHT_CHANNEL=chrome AXE=yes npm run browser`를 사용합니다. 브라우저 테스트는 임시 루프백 서버와 독립 프로필에서 실제 JSON·HTML·ZIP 다운로드, 저장 충돌, 저장 거부, 사진 크기, 화면 전환, 검색과 9개 너비를 검사합니다.
+
+```sh
+# 편집기 없이 백업에서 공개 파일 만들기. 이미 있는 파일은 건드리지 않습니다.
+npm run export -- --example preview.html
+npm run export -- yeobaek-private-2026-12-01.json site.zip
+
+# 기존 Pages 방식으로 편집기 검증
+bundle install
+JEKYLL_ENV=production bundle exec jekyll build --baseurl /os-make
+cmp index.html _site/index.html
+```
+
+빌드에는 로컬 Jekyll 3.10과 Bundler 2.5.23으로 잠근 의존성을 사용합니다. 외부 테마 다운로드는 필요 없습니다. 편집기와 CLI가 사용하는 오픈 소스 고지는 [NOTICES.txt](_studio/NOTICES.txt) 및 편집기 사용 안내에 수록했습니다.

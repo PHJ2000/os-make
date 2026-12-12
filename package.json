@@ -1,0 +1,25 @@
+{
+  "name": "yeobaek",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node _studio/build.mjs",
+    "check": "node _studio/build.mjs --check && node --test _tests/*.test.mjs",
+    "test": "npm run check",
+    "browser": "node _tests/browser.mjs",
+    "export": "node _studio/export.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "markdown-it": "15.0.3"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "@axe-core/playwright": "4.14.1",
+    "esbuild": "0.28.2"
+  }
+}
